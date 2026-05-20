@@ -1,11 +1,15 @@
 package com.sayhio.app
 
+import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.app.commonMethods.AuthViewModel
+import com.example.app.presentation.RegisterScreen
 import com.sayhio.app.presentation.ChatListScreen
 import com.sayhio.app.presentation.ChatScreen
 import com.sayhio.app.presentation.EditProfileScreen
@@ -23,6 +27,7 @@ object Routes {
     const val SETTING = "setting"
     const val PROFILE = "profile"
     const val EDIT_PROFILE = "edit_profile"
+    const val REGISTER = "register"
 
 }
 
@@ -30,6 +35,7 @@ object Routes {
 fun AppNavGraph(
     navController: NavHostController = rememberNavController()
 ) {
+    val authViewModel: AuthViewModel = viewModel()
 
     NavHost(
         navController = navController,
@@ -41,24 +47,46 @@ fun AppNavGraph(
             LoginScreen(
                 onLoginSuccess = { phone ->
                     navController.navigate("${Routes.CHAT_LIST}")
+                },
+                onRegSuccess = { phone ->
+                    navController.navigate("${Routes.REGISTER}")
+                }
+            )
+        }
+
+        composable(Routes.REGISTER) {
+//             val authViewModel: AuthViewModel = viewModel()
+
+            RegisterScreen(
+                viewModel = authViewModel ,  // same instance, has the data
+
+                        onLoginSuccess = { data ->
+
+                    navController.navigate(Routes.OTP)
+                },
+                onBack={
+                    navController.popBackStack()
                 }
             )
         }
 
 
 
-        composable("${Routes.OTP}/{phone}") { backStack ->
 
-            val phone = backStack.arguments?.getString("phone") ?: ""
+        composable(Routes.OTP) {
+
+            // ⚠️ IMPORTANT: SAME ViewModel INSTANCE
+            val viewModel: AuthViewModel = viewModel()
+
+            val user = viewModel.userData
+
+            Log.i("OTP_SCREEN", "User = $user")
 
             OtpScreen(
-                phone = phone,
+                viewModel = authViewModel,
                 onBack = { navController.popBackStack() },
                 onOtpSuccess = {
-                    // ✅ MOVE TO CHAT LIST AFTER OTP
-                    navController.navigate(Routes.CHAT_LIST) {
-                        popUpTo(Routes.OTP) { inclusive = true }
-                    }
+                    navController.navigate(Routes.CHAT_LIST)
                 }
             )
         }
@@ -96,7 +124,6 @@ fun AppNavGraph(
         }
 
 
-
         // 🔹 Settings
         composable(Routes.SETTING) {
             SettingScreen(
@@ -107,6 +134,7 @@ fun AppNavGraph(
                         "profile" -> {
                             navController.navigate(Routes.PROFILE)
                         }
+
                         "theme" -> {
                             // handle theme
                         }
@@ -117,7 +145,7 @@ fun AppNavGraph(
 
         // 🔹 Edit Profile
         composable(Routes.PROFILE) {
-            ProfileScreen (
+            ProfileScreen(
                 onBack = { navController.popBackStack() },
                 onSuccess = {
                     navController.navigate(Routes.EDIT_PROFILE)
@@ -127,7 +155,7 @@ fun AppNavGraph(
 
         // 🔹 Edit Profile
         composable(Routes.EDIT_PROFILE) {
-            EditProfileScreen (
+            EditProfileScreen(
                 onbBack = { navController.popBackStack() },
                 onSuccessResult = {
                     navController.popBackStack()

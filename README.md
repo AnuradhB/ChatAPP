@@ -11,7 +11,6 @@ Modern Android UI application built using:
 - Chat Detail Screen
 - Profile Screen
 - Edit Profile Screen
-- Theme UI Screen
 
 ## Features
 - Modern UI Design
@@ -19,12 +18,10 @@ Modern Android UI application built using:
 - Chat List Layout
 - User Profile UI
 - Edit Profile Functionality
-- Dark/Light Theme Support
 
 ## Tools Used
 - Android Studio
 - Jetpack Compose
-- Material 3
 
 ## Author
 Anuradha

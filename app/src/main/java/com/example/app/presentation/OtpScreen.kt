@@ -1,5 +1,6 @@
 package com.sayhio.app.presentation
 
+import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -31,33 +32,51 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.app.commonMethods.AuthViewModel
+import com.google.android.play.core.integrity.v
 import com.sayhio.app.ui.theme.TODAYTheme
 
 @Composable
 fun OtpScreen(
-    phone: String,
+
+//    name: String,
+//    phone: String,
+//    password: String,
+    viewModel: AuthViewModel = viewModel(),
+
     onBack: () -> Unit,
     onOtpSuccess: () -> Unit
 
 ) {
 
     // OTP state (6 digits)
-    val otpValues = remember { mutableStateListOf("", "", "", "") }
-    val focusRequesters = List(4) { FocusRequester() }
+    val otpValues = remember {
+        mutableStateListOf("", "", "", "", "", "")
+    }
+
+    val focusRequesters = List(6) {
+        FocusRequester()
+    }
 
     BackHandler {
-        onBack() // 👈 system back
+        onBack()
     }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(24.dp),
+
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+
         Column(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
+                .fillMaxWidth(),
+
+            horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
 
@@ -68,48 +87,69 @@ fun OtpScreen(
                 fontSize = 38.sp
             )
 
-            Spacer(modifier = Modifier.height(28.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
-            Text("OTP sent to $phone")
+//            Text(
+//                text = "${viewModel.userData!!.name} Please enter otp"
+//            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Log.i("TAG", "OtpScreen Phone:${viewModel.userData} ")
+            Text(
+                text = "OTP sent to ${viewModel.userData!!.phone}"
+            )
 
             Spacer(modifier = Modifier.height(32.dp))
 
-            // 🔥 OTP Boxes Row
+            // OTP BOXES
             Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
+
                 otpValues.forEachIndexed { index, value ->
 
                     val focusRequester = focusRequesters[index]
 
                     BasicTextField(
+
                         value = value,
+
                         onValueChange = { input ->
+
                             if (input.length <= 1 && input.all { it.isDigit() }) {
+
                                 otpValues[index] = input
 
-                                // move to next
-                                if (input.isNotEmpty() && index < 3) {
+                                // Move next
+                                if (input.isNotEmpty() && index < 5) {
                                     focusRequesters[index + 1].requestFocus()
                                 }
                             }
                         },
+
                         modifier = Modifier
-                            .size(50.dp)
-
-                            .border(1.dp, MaterialTheme.colorScheme.primary)
+                            .size(40.dp)
+                            .border(
+                                width = 1.dp,
+                                color = MaterialTheme.colorScheme.primary
+                            )
                             .focusRequester(focusRequester),
-                        textStyle = TextStyle(
-                            fontSize = 24.sp, textAlign = TextAlign.Center // ✅ center text
 
+                        textStyle = TextStyle(
+                            fontSize = 24.sp,
+                            textAlign = TextAlign.Center
                         ),
+
                         keyboardOptions = KeyboardOptions(
                             keyboardType = KeyboardType.Number
                         ),
+
                         singleLine = true,
-                        // ⭐ THIS FIXES CENTERING
+
                         decorationBox = { innerTextField ->
+
                             Box(
                                 modifier = Modifier.fillMaxSize(),
                                 contentAlignment = Alignment.Center
@@ -118,39 +158,56 @@ fun OtpScreen(
                             }
                         }
                     )
-
                 }
             }
 
             Spacer(modifier = Modifier.height(32.dp))
-
-
         }
-        // 🔥 Verify Button
+
+        Text("Resend")
+
+        Spacer(modifier = Modifier.height(10.dp))
+
         Button(
+
             onClick = {
+
                 val otp = otpValues.joinToString("")
-                if (otp.length == 4) {
+
+                if (otp.length == 6) {
+
+                    // Verify OTP here
+
                     onOtpSuccess()
                 }
             },
+
             modifier = Modifier
                 .fillMaxWidth()
                 .height(50.dp)
+
         ) {
+
             Text("Verify OTP")
         }
     }
 }
 
-
 @Preview(showBackground = true)
 @Composable
 fun OtpPreview() {
+
     TODAYTheme {
-        OtpScreen(phone = "", onBack = {},     onOtpSuccess = {} // ✅ correct lambda// 👈 required for preview
 
+        OtpScreen(
 
-            )
+//            name = "Anuradha",
+//            phone = "9653146155",
+//            password = "123456",
+
+            onBack = {},
+            onOtpSuccess = {}
+
+        )
     }
 }

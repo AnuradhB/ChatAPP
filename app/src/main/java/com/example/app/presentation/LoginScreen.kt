@@ -2,8 +2,11 @@ package com.sayhio.app.presentation
 
 import android.content.res.Configuration
 import android.widget.Toast
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -37,7 +40,8 @@ import com.sayhio.app.ui.theme.TODAYTheme
 
 @Composable
 fun LoginScreen(
-    onLoginSuccess: (String) -> Unit
+    onLoginSuccess: (String) -> Unit,
+    onRegSuccess: (String) -> Unit
 ) {
 
     var phone by remember { mutableStateOf("") }
@@ -163,11 +167,11 @@ fun LoginScreen(
             Button(
                 onClick = {
 
-//                    if (phone.isNotEmpty() && password.isNotEmpty()) {
-//
-//                        onLoginSuccess(phone)
-//
-//                    } else
+                    if (phone.isNotEmpty() && password.isNotEmpty()) {
+
+                        onLoginSuccess(phone)
+
+                    } else
                     if (phone.isEmpty()) {
 
                         Toast.makeText(
@@ -214,6 +218,31 @@ fun LoginScreen(
                 )
             }
 
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+                Text(
+
+                    text = "Create a new account",
+                    fontSize = 18.sp
+                )
+
+
+                    Text(
+                        modifier = Modifier.clickable{
+                            onRegSuccess("")
+                        },
+                        color= Color.Blue,
+                        text = " Register",
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+
+
+            }
+
+
+
             Spacer(modifier = Modifier.height(16.dp))
         }
     }
@@ -228,7 +257,7 @@ fun LoginPreview() {
     TODAYTheme {
 
         LoginScreen(
-            onLoginSuccess = {}
+            onLoginSuccess = {}, onRegSuccess = {}
         )
     }
 }
