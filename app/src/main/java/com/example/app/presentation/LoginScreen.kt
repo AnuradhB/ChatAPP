@@ -1,5 +1,6 @@
 package com.sayhio.app.presentation
 
+import android.content.res.Configuration
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,8 +11,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -20,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -28,6 +32,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.app.commonMethods.appTextColor
 import com.sayhio.app.ui.theme.TODAYTheme
 
 @Composable
@@ -37,127 +42,193 @@ fun LoginScreen(
 
     var phone by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var passwordVisible by remember { mutableStateOf(false) }
-    val context = LocalContext.current
 
+    val context = LocalContext.current
     Column(
         modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
+            .fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-
-        // 👇 Centered content
         Column(
             modifier = Modifier
-                .weight(1f) // ✅ only this
-                .fillMaxWidth(),
-            verticalArrangement = Arrangement.Center,
+                .fillMaxSize()
+                .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(
-                text = "WELCOME",
-                style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.Bold,
-                fontSize = 38.sp
-            )
 
-            Spacer(modifier = Modifier.height(60.dp))
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
 
-            OutlinedTextField(
-                value = phone,
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
 
-                onValueChange = { input ->
-                    // 👇 allow only digits
-                    phone = input.filter { it.isDigit() }.take(10)
-                },
-                label = { Text("Phone Number")
-                        },
-                modifier = Modifier.fillMaxWidth(),
-                textStyle = TextStyle(
-                    fontSize = 20.sp // 👈 input text size
-
-                ),
-
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Number,
-                    imeAction = ImeAction.Done
-
+                Text(
+                    text = "WELCOME",
+                    color = appTextColor(),
+                    style = MaterialTheme.typography.headlineLarge,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 38.sp
                 )
-            )
+
+                Spacer(modifier = Modifier.height(60.dp))
+
+                // Phone Field
+                OutlinedTextField(
+                    value = phone,
+
+                    onValueChange = { input ->
+                        phone = input.filter { it.isDigit() }.take(10)
+                    },
+
+                    label = {
+                        Text(
+                            text = "Phone Number",
+                            color = appTextColor()
+                        )
+                    },
+
+                    modifier = Modifier.fillMaxWidth(),
+
+                    textStyle = TextStyle(
+                        color = appTextColor(),
+                        fontSize = 20.sp
+                    ),
+
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedTextColor = appTextColor(),
+                        unfocusedTextColor = appTextColor(),
+
+                        focusedBorderColor = appTextColor(),
+                        unfocusedBorderColor = appTextColor(),
+
+                        focusedLabelColor = appTextColor(),
+                        unfocusedLabelColor = appTextColor(),
+
+                        cursorColor = appTextColor()
+                    ),
+
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Number,
+                        imeAction = ImeAction.Done
+                    )
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Password Field
+                OutlinedTextField(
+                    value = password,
+
+                    onValueChange = {
+                        password = it
+                    },
+
+                    label = {
+                        Text(
+                            text = "Password",
+                            color = appTextColor()
+                        )
+                    },
+
+                    modifier = Modifier.fillMaxWidth(),
+
+                    textStyle = TextStyle(
+                        color = appTextColor(),
+                        fontSize = 20.sp
+                    ),
+
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedTextColor = appTextColor(),
+                        unfocusedTextColor = appTextColor(),
+
+                        focusedBorderColor = appTextColor(),
+                        unfocusedBorderColor = appTextColor(),
+
+                        focusedLabelColor = appTextColor(),
+                        unfocusedLabelColor = appTextColor(),
+
+                        cursorColor = appTextColor()
+                    ),
+
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Password,
+                        imeAction = ImeAction.Done
+                    )
+                )
+            }
+
+            Button(
+                onClick = {
+
+//                    if (phone.isNotEmpty() && password.isNotEmpty()) {
+//
+//                        onLoginSuccess(phone)
+//
+//                    } else
+                    if (phone.isEmpty()) {
+
+                        Toast.makeText(
+                            context,
+                            "The phone number field is required.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    } else if(phone.length<10){
+
+                        Toast.makeText(
+                            context,
+                            "The phone number is not valid.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+
+                    }else if (password.isEmpty()) {
+                        Toast.makeText(
+                            context,
+                            "The password field is required.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    } else {
+
+                        Toast.makeText(
+                            context,
+                            "Invalid credentials.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                },
+
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp),
+
+                colors = ButtonDefaults.buttonColors(
+                    contentColor = Color.White
+                )
+            ) {
+
+                Text(
+                    text = "Login",
+                    fontSize = 18.sp
+                )
+            }
 
             Spacer(modifier = Modifier.height(16.dp))
-            OutlinedTextField(
-                value = password,
-
-                onValueChange = { input ->
-                    // 👇 allow only digits
-                    password=input
-                },
-                label = { Text("Password")
-                },
-                modifier = Modifier.fillMaxWidth(),
-                textStyle = TextStyle(
-                    fontSize = 20.sp // 👈 input text size
-
-                ),
-
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Number,
-                    imeAction = ImeAction.Done
-
-                )
-            )
-
-
-//            OutlinedTextField(
-//                value = password,
-//                onValueChange = { passwoZASrd = it },
-//                label = { Text("Password") },
-//                visualTransformation = if (passwordVisible) {
-//                    VisualTransformation.None
-//                } else {
-//                    PasswordVisualTransformation()
-//                },
-//                trailingIcon = {
-//                    TextButton(onClick = {
-//                        passwordVisible = !passwordVisible
-//                    }) {
-//                        Text(if (passwordVisible) "Hide" else "Show")
-//                    }
-//                },
-//                modifier = Modifier.fillMaxWidth()
-//            )
         }
-
-        // 👇 Bottom fixed section
-        Button(
-            onClick = {
-                if (phone.isNotEmpty()) {
-                    onLoginSuccess(phone) // ✅ navigation trigger
-                }else{
-                    Toast.makeText(context, "The phone number field is required.", Toast.LENGTH_SHORT).show()
-                }
-            }, modifier = Modifier
-                .fillMaxWidth()
-                .height(50.dp)
-        ) {
-            Text("Login")
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-//
-//        TextButton(onClick = { }) {
-//            Text("Don't have an account? Sign up")
-//        }
     }
 }
 
-@Preview(showBackground = true)
+@Preview(
+    showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES
+)
 @Composable
 fun LoginPreview() {
+
     TODAYTheme {
-        LoginScreen(onLoginSuccess = {} // 👈 required for preview
+
+        LoginScreen(
+            onLoginSuccess = {}
         )
     }
 }
