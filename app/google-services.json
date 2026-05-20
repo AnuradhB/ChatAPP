@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "402852832405",
+    "project_id": "sehio-ee4f0",
+    "storage_bucket": "sehio-ee4f0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:402852832405:android:db0485577cc3172299279c",
+        "android_client_info": {
+          "package_name": "com.sayhio.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDa2Jf8gKRTHewJX1kr0-0jiuBsiVUF1JI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
