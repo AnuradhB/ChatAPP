@@ -1,10 +1,10 @@
 package com.sayhio.app.presentation
 
 import android.content.res.Configuration
+import android.util.Log
 import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -35,11 +35,19 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.app.commonMethods.AuthViewModel
+import com.example.app.commonMethods.UserPreferences
 import com.example.app.commonMethods.appTextColor
 import com.sayhio.app.ui.theme.TODAYTheme
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 @Composable
 fun LoginScreen(
+    viewModel: AuthViewModel = viewModel(),
+
     onLoginSuccess: (String) -> Unit,
     onRegSuccess: (String) -> Unit
 ) {
@@ -84,12 +92,12 @@ fun LoginScreen(
                     value = phone,
 
                     onValueChange = { input ->
-                        phone = input.filter { it.isDigit() }.take(10)
+                        phone = input
                     },
 
                     label = {
                         Text(
-                            text = "Phone Number",
+                            text = "Email/Phone Number",
                             color = appTextColor()
                         )
                     },
@@ -115,8 +123,8 @@ fun LoginScreen(
                     ),
 
                     keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Number,
-                        imeAction = ImeAction.Done
+                        keyboardType = KeyboardType.Text,
+                        imeAction = ImeAction.Next
                     )
                 )
 
@@ -166,12 +174,12 @@ fun LoginScreen(
 
             Button(
                 onClick = {
-
-                    if (phone.isNotEmpty() && password.isNotEmpty()) {
-
-                        onLoginSuccess(phone)
-
-                    } else
+//
+//                    if (phone.isNotEmpty() && password.isNotEmpty()) {
+//
+//                        onLoginSuccess(phone)
+//
+//                    } else
                     if (phone.isEmpty()) {
 
                         Toast.makeText(
@@ -179,7 +187,7 @@ fun LoginScreen(
                             "The phone number field is required.",
                             Toast.LENGTH_SHORT
                         ).show()
-                    } else if(phone.length<10){
+                    } else if (phone.length < 4) {
 
                         Toast.makeText(
                             context,
@@ -187,7 +195,7 @@ fun LoginScreen(
                             Toast.LENGTH_SHORT
                         ).show()
 
-                    }else if (password.isEmpty()) {
+                    } else if (password.isEmpty()) {
                         Toast.makeText(
                             context,
                             "The password field is required.",
@@ -195,11 +203,46 @@ fun LoginScreen(
                         ).show()
                     } else {
 
-                        Toast.makeText(
-                            context,
-                            "Invalid credentials.",
-                            Toast.LENGTH_SHORT
-                        ).show()
+                        viewModel.loginUser(
+                            input = phone,
+                            password = password,
+                            onSuccess = { user ->
+
+                                Toast.makeText(
+                                    context,
+                                    "Login Success",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+
+                                Log.i(
+                                    "LOGIN",
+                                    user.phone
+                                )
+
+                                val pref =
+                                    UserPreferences(context)
+
+                                CoroutineScope(Dispatchers.IO).launch {
+
+                                    pref.saveUser(user)
+                                }
+                                onLoginSuccess(phone)
+                            },
+
+                            onError = {
+
+                                Toast.makeText(
+                                    context,
+                                    it,
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        )
+//                        Toast.makeText(
+//                            context,
+//                            "Invalid credentials.",
+//                            Toast.LENGTH_SHORT
+//                        ).show()
                     }
                 },
 
@@ -228,15 +271,15 @@ fun LoginScreen(
                 )
 
 
-                    Text(
-                        modifier = Modifier.clickable{
-                            onRegSuccess("")
-                        },
-                        color= Color.Blue,
-                        text = " Register",
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
+                Text(
+                    modifier = Modifier.clickable {
+                        onRegSuccess("")
+                    },
+                    color = Color.Blue,
+                    text = " Register",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
 
 
             }

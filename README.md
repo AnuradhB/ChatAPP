@@ -7,17 +7,20 @@ Modern Android UI application built using:
 
 ## Screens Included
 - Login Screen
+- Register Screen 
 - Chat List Screen
 - Chat Detail Screen
+- Setting Screen
 - Profile Screen
 - Edit Profile Screen
 
 ## Features
 - Modern UI Design
-- Phone Login UI
+- Phone and email Login UI
 - Chat List Layout
 - User Profile UI
-- Edit Profile Functionality
+- Edit Profile Functionality 
+- Logout 
 
 ## Tools Used
 - Android Studio

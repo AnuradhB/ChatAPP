@@ -1,7 +1,15 @@
 package com.sayhio.app
 
 import android.util.Log
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
@@ -9,6 +17,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.app.commonMethods.AuthViewModel
+import com.example.app.commonMethods.UserPreferences
 import com.example.app.presentation.RegisterScreen
 import com.sayhio.app.presentation.ChatListScreen
 import com.sayhio.app.presentation.ChatScreen
@@ -28,7 +37,7 @@ object Routes {
     const val PROFILE = "profile"
     const val EDIT_PROFILE = "edit_profile"
     const val REGISTER = "register"
-
+    const val SPLASH = "splash"
 }
 
 @Composable
@@ -37,10 +46,62 @@ fun AppNavGraph(
 ) {
     val authViewModel: AuthViewModel = viewModel()
 
+
+
+
+
+    val context = LocalContext.current
+
+    val isLogin =
+        UserPreferences(context)
+            .isLogin
+            .collectAsState(initial = null)
+
+
+
     NavHost(
         navController = navController,
-        startDestination = Routes.LOGIN
+        startDestination =
+
+            Routes.SPLASH
+
     ) {
+
+        composable(Routes.SPLASH) {
+
+//            val isLogin =
+//                UserPreferences(context)
+//                    .isLogin
+//                    .collectAsState(initial = false )
+
+
+            LaunchedEffect(isLogin.value) {
+
+                // Wait until datastore loads
+                if (isLogin.value == null) {
+                    return@LaunchedEffect
+                }
+
+                if (isLogin.value == true) {
+
+                    navController.navigate(Routes.CHAT_LIST) {
+
+                        popUpTo(Routes.SPLASH) {
+                            inclusive = true
+                        }
+                    }
+
+                } else {
+
+                    navController.navigate(Routes.LOGIN) {
+
+                        popUpTo(Routes.SPLASH) {
+                            inclusive = true
+                        }
+                    }
+                }
+            }
+        }
 
         // 🔹 LOGIN SCREEN
         composable(Routes.LOGIN) {

@@ -37,12 +37,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.app.commonMethods.AuthViewModel
 import com.example.app.commonMethods.appTextColor
 import com.google.firebase.auth.FirebaseAuth
-import com.sayhio.app.Routes
 import com.sayhio.app.ui.theme.TODAYTheme
 
 @Composable
@@ -63,6 +61,7 @@ fun RegisterScreen(
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
     var name by remember { mutableStateOf("") }
+    var email by remember { mutableStateOf("") }
 
     val context = LocalContext.current
     val activity = LocalActivity.current
@@ -133,8 +132,8 @@ fun RegisterScreen(
                     ),
 
                     keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Password,
-                        imeAction = ImeAction.Done
+                        keyboardType = KeyboardType.Text,
+                        imeAction = ImeAction.Next
                     )
                 )
 
@@ -178,9 +177,56 @@ fun RegisterScreen(
 
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Number,
-                        imeAction = ImeAction.Done
+                        imeAction = ImeAction.Next
                     )
                 )
+
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // email Field
+                OutlinedTextField(
+                    value = email,
+
+                    onValueChange = { input ->
+                        email =input
+                    },
+
+                    label = {
+                        Text(
+                            text = "Email",
+                            color = appTextColor()
+                        )
+                    },
+
+                    modifier = Modifier.fillMaxWidth(),
+
+                    textStyle = TextStyle(
+                        color = appTextColor(),
+                        fontSize = 20.sp
+                    ),
+
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedTextColor = appTextColor(),
+                        unfocusedTextColor = appTextColor(),
+
+                        focusedBorderColor = appTextColor(),
+                        unfocusedBorderColor = appTextColor(),
+
+                        focusedLabelColor = appTextColor(),
+                        unfocusedLabelColor = appTextColor(),
+
+                        cursorColor = appTextColor()
+                    ),
+
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Email,
+                        imeAction = ImeAction.Next
+                    )
+                )
+
+
+
 
                 Spacer(modifier = Modifier.height(16.dp))
 
@@ -221,7 +267,7 @@ fun RegisterScreen(
 
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Password,
-                        imeAction = ImeAction.Done
+                        imeAction = ImeAction.Next
                     )
                 )
                 Spacer(modifier = Modifier.height(16.dp))
@@ -263,7 +309,7 @@ fun RegisterScreen(
 
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Password,
-                        imeAction = ImeAction.Done
+                        imeAction = ImeAction.Next
                     )
                 )
 
@@ -312,100 +358,165 @@ fun RegisterScreen(
             }
 
             Button(
-//                onClick = {
-//
-//
-//                    if (name.isEmpty()) {
-//                        Toast.makeText(
-//                            context,
-//                            "The name field is required.",
-//                            Toast.LENGTH_SHORT
-//                        ).show()
-//                    } else
-//                        if (phone.isEmpty()) {
-//
-//                            Toast.makeText(
-//                                context,
-//                                "The phone number field is required.",
-//                                Toast.LENGTH_SHORT
-//                            ).show()
-//                        } else if (phone.length < 10) {
-//
-//                            Toast.makeText(
-//                                context,
-//                                "The phone number is not valid.",
-//                                Toast.LENGTH_SHORT
-//                            ).show()
-//
-//                        } else if (password.isEmpty()) {
-//                            Toast.makeText(
-//                                context,
-//                                "The password field is required.",
-//                                Toast.LENGTH_SHORT
-//                            ).show()
-//                        }  else if (confirmPassword.isEmpty()) {
-//                            Toast.makeText(
-//                                context,
-//                                "The confirm password field is required.",
-//                                Toast.LENGTH_SHORT
-//                            ).show()
-//                        }  else if (password!=confirmPassword) {
-//                            Toast.makeText(
-//                                context,
-//                                "The password and confirm password should be same.",
-//                                Toast.LENGTH_SHORT
-//                            ).show()
-//                        } else {
-//
-//                            Toast.makeText(
-//                                context,
-//                                "Invalid credentials.",
-//                                Toast.LENGTH_SHORT
-//                            ).show()
-//                        }
-//                },
                 onClick = {
-//    FirebaseAuth.getInstance().firebaseAuthSettings
-//        .setAppVerificationDisabledForTesting(true)
-//
-//                    FirebaseAuth.getInstance().firebaseAuthSettings
-//                        .forceRecaptchaFlowForTesting(false)
-//                    activity?.let {
-//                        viewModel.sendOtp(
-//                            phone = "9653146155",
-//                            activity = it,
-//                            onCodeSent = {
-//                                Log.i(
-//                                    "RegisterScreen: ", "otp/$name/$phone/$password"
-//                                )
-//
-//                                val data = DataReg(name, phone, password)
-//
-//                                viewModel.setUser(data)
-//                            },
-//                            onSuccess = {
-//                                Toast.makeText(
-//                                    context,
-//                                    "Otp sent to your number",
-//                                    Toast.LENGTH_SHORT
-//                                ).show()
-//                            },
-//                            onError = {
-//                                Log.e("OTP_ERROR", it)
-//                                Toast.makeText(context, it, Toast.LENGTH_LONG).show()
-//                            })
-//                    }
-//                    Log.d("TAG", "Send OTP clicked") // add this
 
+                    when {
 
+                        name.isBlank() -> {
 
+                            Toast.makeText(
+                                context,
+                                "Name is required",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
 
+                        name.length < 3 -> {
 
-                    val data = DataReg(name, phone, password)
+                            Toast.makeText(
+                                context,
+                                "Name must be at least 3 characters",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
 
-                    viewModel.setUser(data)
-                    onLoginSuccess(data)
+                        phone.isBlank() -> {
+
+                            Toast.makeText(
+                                context,
+                                "Phone number is required",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+
+                        phone.length != 10 -> {
+
+                            Toast.makeText(
+                                context,
+                                "Enter valid 10 digit phone number",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+
+                        email.isBlank() -> {
+
+                            Toast.makeText(
+                                context,
+                                "Email is required",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+
+                        !android.util.Patterns.EMAIL_ADDRESS
+                            .matcher(email)
+                            .matches() -> {
+
+                            Toast.makeText(
+                                context,
+                                "Enter valid email",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+
+                        password.isBlank() -> {
+
+                            Toast.makeText(
+                                context,
+                                "Password is required",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+
+                        password.length < 6 -> {
+
+                            Toast.makeText(
+                                context,
+                                "Password must be at least 6 characters",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+
+                        confirmPassword.isBlank() -> {
+
+                            Toast.makeText(
+                                context,
+                                "Confirm password is required",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+
+                        password != confirmPassword -> {
+
+                            Toast.makeText(
+                                context,
+                                "Passwords do not match",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+
+                        else -> {
+
+                            FirebaseAuth.getInstance()
+                                .firebaseAuthSettings
+                                .forceRecaptchaFlowForTesting(false)
+
+                            activity?.let {
+
+                                viewModel.sendOtp(
+
+                                    phone = phone,
+
+                                    activity = it,
+
+                                    onCodeSent = {
+
+                                        Log.i(
+                                            "RegisterScreen",
+                                            "OTP Sent"
+                                        )
+
+                                        val data = DataReg(
+                                            name = name,
+                                            email = email,
+                                            phone = phone,
+                                            password = password
+                                        )
+
+                                        viewModel.setUser(data)
+
+                                        onLoginSuccess(data)
+                                    },
+
+                                    onSuccess = {
+
+                                        Toast.makeText(
+                                            context,
+                                            "OTP sent successfully",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                    },
+
+                                    onError = {
+
+                                        Log.e(
+                                            "OTP_ERROR",
+                                            it
+                                        )
+
+                                        Toast.makeText(
+                                            context,
+                                            it,
+                                            Toast.LENGTH_LONG
+                                        ).show()
+                                    }
+                                )
+                            }
+                        }
+                    }
+
                 },
+
+
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp),
@@ -431,10 +542,10 @@ fun RegisterScreen(
 
 
                 Text(
-                    modifier = Modifier.clickable{
+                    modifier = Modifier.clickable {
                         onBack()
                     },
-                    color= Color.Blue,
+                    color = Color.Blue,
                     text = " Login",
                     fontSize = 18.sp,
                     fontWeight = FontWeight.SemiBold
@@ -470,9 +581,10 @@ fun RegisterScreenPreview() {
 }
 
 
-
 data class DataReg(
-    var name: String,
-    var phone: String,
-    var password: String,
+    var name: String="",
+    var email: String="",
+    var phone: String="",
+    var password: String="",
+    var uid: String=""
 )

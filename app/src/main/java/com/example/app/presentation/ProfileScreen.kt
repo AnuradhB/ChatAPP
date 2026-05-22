@@ -1,5 +1,6 @@
 package com.sayhio.app.presentation
 
+import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,10 +18,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -28,14 +35,34 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import com.example.app.commonMethods.UserPreferences
+import com.example.app.presentation.DataReg
 import com.sayhio.app.R
 import com.sayhio.app.ui.theme.TODAYTheme
+import kotlinx.coroutines.flow.collectLatest
 
 @Composable
 fun ProfileScreen(
     onBack: () -> Unit,
     onSuccess: () -> Unit
 ) {
+    val context = LocalContext.current
+    var user by remember {
+
+        mutableStateOf(
+            DataReg()
+        )
+    }
+
+    LaunchedEffect(Unit) {
+
+        UserPreferences(context)
+            .getUser
+            .collectLatest {
+
+                user = it
+            }
+    }
 
     Scaffold(topBar = {
 
@@ -50,7 +77,10 @@ onBack()
                 modifier = Modifier
                     .fillMaxSize(), verticalArrangement = Arrangement.SpaceBetween
             ) {
+                LaunchedEffect(Unit) {
 
+
+                }
 
                 Card(
 
@@ -66,7 +96,9 @@ onBack()
 
 
                     Box(
-                        modifier = Modifier.fillMaxWidth().padding(30.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(30.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         Box(
@@ -111,7 +143,7 @@ onBack()
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
-                        text = "Anuradha",
+                        text = user.name,
                         style = MaterialTheme.typography.labelLarge,
                         fontSize = 20.sp,
                         modifier = Modifier
@@ -121,7 +153,7 @@ onBack()
                     )
 
                     Text(
-                        text = "anuradha@gmail.com",
+                        text = user.email,
                         style = MaterialTheme.typography.labelLarge,
                         fontSize = 18.sp,
                         modifier = Modifier
@@ -134,7 +166,7 @@ onBack()
 
 
                     Text(
-                        text = "987654321",
+                        text = user.phone,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.fillMaxWidth(),
                         style = MaterialTheme.typography.labelLarge,
