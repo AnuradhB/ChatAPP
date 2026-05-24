@@ -51,6 +51,12 @@ fun SettingScreen(
                 title = "Theme",
                 onClick = { onSuccess("theme") }
             )
+
+            SettingItem(
+
+                title = "Logout",
+                onClick = { onSuccess("logout") }
+            )
         }
     }
 }

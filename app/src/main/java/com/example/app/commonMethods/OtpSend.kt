@@ -7,7 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
-import com.example.app.presentation.DataReg
+import com.example.app.presentation.auth.DataReg
 import com.google.firebase.FirebaseException
 import java.util.concurrent.TimeUnit
 

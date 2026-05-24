@@ -1,8 +1,9 @@
-package com.example.app.presentation
+package com.example.app.presentation.auth
 
 
 import android.content.res.Configuration
 import android.util.Log
+import android.util.Patterns
 import android.widget.Toast
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.clickable
@@ -407,7 +408,7 @@ fun RegisterScreen(
                             ).show()
                         }
 
-                        !android.util.Patterns.EMAIL_ADDRESS
+                        !Patterns.EMAIL_ADDRESS
                             .matcher(email)
                             .matches() -> {
 

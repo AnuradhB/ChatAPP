@@ -36,7 +36,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.app.commonMethods.AuthViewModel
+import com.example.app.commonMethods.UserPreferences
 import com.sayhio.app.ui.theme.TODAYTheme
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 @Composable
 fun OtpScreen(
@@ -242,6 +246,13 @@ fun OtpScreen(
                                 "OTP Verified Successfully"
                             )
 
+                            val pref =
+                                UserPreferences(context)
+                            val user = viewModel.userData!!
+                            CoroutineScope(Dispatchers.IO).launch {
+
+                                pref.saveUser(user)
+                            }
                             onOtpSuccess()
                         },
 
