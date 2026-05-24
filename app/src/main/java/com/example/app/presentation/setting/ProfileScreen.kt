@@ -1,4 +1,4 @@
-package com.sayhio.app.presentation
+package com.example.app.presentation.setting
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,6 +37,7 @@ import coil.compose.AsyncImage
 import com.example.app.commonMethods.UserPreferences
 import com.example.app.presentation.auth.DataReg
 import com.sayhio.app.R
+import com.sayhio.app.presentation.CommonTopBar
 import com.sayhio.app.ui.theme.TODAYTheme
 import kotlinx.coroutines.flow.collectLatest
 
@@ -66,7 +67,7 @@ fun ProfileScreen(
     Scaffold(topBar = {
 
         CommonTopBar(title = "", true, onBackClick = {
-onBack()
+            onBack()
         })
     }) { padding ->
 

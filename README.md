@@ -13,6 +13,7 @@ Modern Android UI application built using:
 - Setting Screen
 - Profile Screen
 - Edit Profile Screen
+- Search User Screen
 
 ## Features
 - Modern UI Design
@@ -20,6 +21,7 @@ Modern Android UI application built using:
 - Chat List Layout
 - User Profile UI
 - Edit Profile Functionality 
+- Search user Functionality
 - Logout 
 
 ## Tools Used

@@ -14,13 +14,14 @@ import androidx.navigation.compose.rememberNavController
 import com.example.app.commonMethods.AuthViewModel
 import com.example.app.commonMethods.UserPreferences
 import com.example.app.presentation.auth.RegisterScreen
+import com.example.app.presentation.setting.ProfileScreen
+import com.example.app.presentation.users.SearchUser
 import com.sayhio.app.presentation.ChatListScreen
 import com.sayhio.app.presentation.ChatScreen
 import com.sayhio.app.presentation.EditProfileScreen
 import com.sayhio.app.presentation.LoginScreen
 import com.sayhio.app.presentation.OtpScreen
-import com.sayhio.app.presentation.ProfileScreen
-import com.sayhio.app.presentation.SettingScreen
+import com.sayhio.app.presentation.setting.SettingScreen
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -31,6 +32,7 @@ object Routes {
     const val OTP = "otp"
     const val CHAT_LIST = "chatList"
     const val CHAT_DETAIL = "chat_detail"
+    const val SEARCH_USER = "search_user"
     const val SETTING = "setting"
     const val PROFILE = "profile"
     const val EDIT_PROFILE = "edit_profile"
@@ -43,9 +45,6 @@ fun AppNavGraph(
     navController: NavHostController = rememberNavController()
 ) {
     val authViewModel: AuthViewModel = viewModel()
-
-
-
 
 
     val context = LocalContext.current
@@ -117,13 +116,13 @@ fun AppNavGraph(
 //             val authViewModel: AuthViewModel = viewModel()
 
             RegisterScreen(
-                viewModel = authViewModel ,  // same instance, has the data
+                viewModel = authViewModel,  // same instance, has the data
 
-                        onLoginSuccess = { data ->
+                onLoginSuccess = { data ->
 
                     navController.navigate(Routes.OTP)
                 },
-                onBack={
+                onBack = {
                     navController.popBackStack()
                 }
             )
@@ -156,6 +155,9 @@ fun AppNavGraph(
                 onChatClick = { name ->
                     navController.navigate("${Routes.CHAT_DETAIL}/$name")
                 },
+                onSearchClick = { ->
+                    navController.navigate("${Routes.SEARCH_USER}")
+                },
                 onSettingsClick = {
                     navController.navigate("${Routes.SETTING}")
                 }
@@ -168,6 +170,17 @@ fun AppNavGraph(
 
             ChatScreen(
                 name = name,
+                onBack = { navController.popBackStack() }
+            )
+        }
+        composable("${Routes.SEARCH_USER}") { backStack ->
+
+//            val name = backStack.arguments?.getString("name") ?: ""
+
+            SearchUser(
+                onItemClick = {
+                    navController.navigate("${Routes.CHAT_DETAIL}/userId")
+                },
                 onBack = { navController.popBackStack() }
             )
         }
@@ -197,6 +210,7 @@ fun AppNavGraph(
                         "theme" -> {
                             // handle theme
                         }
+
                         "logout" -> {
 
                             val pref = UserPreferences(context)
@@ -212,7 +226,7 @@ fun AppNavGraph(
                                     launchSingleTop = true
                                 }
 
-                        }
+                            }
                         }
                     }
                 }

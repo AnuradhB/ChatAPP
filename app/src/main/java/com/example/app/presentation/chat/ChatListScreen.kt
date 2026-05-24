@@ -57,6 +57,7 @@ data class ChatItem(
 @Composable
 fun ChatListScreen(
     onChatClick: (String) -> Unit,
+    onSearchClick: () -> Unit,
     onSettingsClick: () -> Unit
 ) {
 
@@ -94,7 +95,8 @@ fun ChatListScreen(
 
             // ✅ FIX: Only change state
             IconButton(onClick = {
-                showDialog = true
+//                showDialog = true
+                onSearchClick()
             }) {
                 Icon(
                     painter = painterResource(R.drawable.search_svgrepo_com),
@@ -315,7 +317,7 @@ fun AddNumberDialog(
 fun ChatListPreview() {
     TODAYTheme {
         ChatListScreen(
-            onChatClick = {}, onSettingsClick = {}
+            onChatClick = {}, onSettingsClick = {}, onSearchClick = {}
         )
     }
 }
